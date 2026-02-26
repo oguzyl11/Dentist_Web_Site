@@ -1,384 +1,332 @@
 <!DOCTYPE html>
-
-<html lang="en">
-
-
-
-<!-- FIREBASE -->
-<script src="https://www.gstatic.com/firebasejs/8.8.1/firebase-app.js"></script>
-<script src="https://www.gstatic.com/firebasejs/8.8.1/firebase-analytics.js"></script>
-<script src="https://www.gstatic.com/firebasejs/8.8.1/firebase-firestore.js"></script>
-<script src="https://www.gstatic.com/firebasejs/8.8.1/firebase-auth.js"></script>
-<script src="https://www.gstatic.com/firebasejs/8.8.1/firebase-storage.js"></script>
-
-<!-- datepicker cdn -->
-
-<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.3.0/css/datepicker.css" rel="stylesheet"
-    type="text/css" />
-
-
-
-
+<html lang="tr">
 <head>
-    <!-- LOading function J Query link -->
-    <script src="https://code.jquery.com/jquery-3.6.0.js"
-        integrity="sha256-H+K7U5CnXl1h5ywQfKtSj8PCmoN9aaq30gDh27Xc0jk=" crossorigin="anonymous"></script>
-
-
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Overton Family Dental</title>
-
-    <!-- font awesome cdn link  -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-
-    <!-- bootstrap cdn link  -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/4.6.1/css/bootstrap.min.css">
-
-    <!-- custom css file link  -->
-    <link rel="stylesheet" href="css/style.css">
-
-    <!-- loading function&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&& -->
-    <div class="loader-bg">
-        <h3>Loading...</h3>
-        <div class="loader">
-            <span></span>
+    <title>United Dental Group | Dallas, TX Dentist</title>
+    <meta name="description" content="Dallas Teksas'ta bulunan United Dental Group, koruyucu, restoratif ve acil diş hekimliği hizmetleri sunan, mükemmel hasta deneyimi odaklı, yüksek puanlı bir kliniktir.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="container top-bar-inner">
+            <div class="contact-info">
+                <span class="info-item"><i class="icon-location"></i>📍 11834 Harry Hines Blvd # 109, Dallas, TX 75234</span>
+                <span class="info-item"><i class="icon-phone"></i>📞 +1 469-567-3810</span>
+                <span class="info-item"><i class="icon-clock"></i>⏰ Pzt - Cum: 08:00 - 17:00</span>
+            </div>
+            <div class="social-proof">
+                <span class="rating">⭐ 4.7/5 Google Puanı</span>
+            </div>
         </div>
     </div>
 
-    <!-- End the loading function%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% -->
-
-</head>
-
-<body>
-
-    <!-- header section starts  -->
-
-    <header class="header fixed-top">
-
-        <div class="container">
-
-            <div class="row align-items-center justify-content-between">
-
-                <a href="#home" class="logo">Overton <span>Family Dental</span></a>
-
-                <nav class="nav">
-                    <a href="#home">home</a>
-                    <a href="#about">about</a>
-                    <a href="#services">services</a>
-                    <a href="#process">process</a>
-                    <a href="#reviews">reviews</a>
-                </nav>
-
-                <div class="header-right d-flex align-items-center">
-                    <a href="#map" class="link-btn mr-3">Find Us</a>
-                    <div id="menu-btn" class="fas fa-bars"></div>
-                </div>
-
+    <!-- Navigation -->
+    <header class="header">
+        <div class="container header-inner">
+            <div class="logo">
+                <a href="#">United <span>Dental Group</span></a>
             </div>
+            
+            <nav class="desktop-nav">
+                <ul class="nav-links">
+                    <li><a href="#home">Ana Sayfa</a></li>
+                    <li><a href="#about">Hakkımızda</a></li>
+                    <li><a href="#services">Hizmetlerimiz</a></li>
+                    <li><a href="#testimonials">Yorumlar</a></li>
+                </ul>
+            </nav>
 
+            <div class="header-actions">
+                <a href="tel:+14695673810" class="btn btn-primary">Randevu Al</a>
+                <button class="menu-toggle" aria-label="Menu" id="mobile-menu-btn">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
         </div>
-
     </header>
 
-    <!-- header section ends -->
-
-    <!-- home section starts  -->
-
-    <section class="home" id="home">
-
-        <div class="container">
-
-            <div class="row min-vh-100 align-items-center">
-                <div class="content text-center text-md-left">
-                    <h3>let us brighten your smile</h3>
-                    <p>Experience world-class dental care in a comfortable and friendly environment. We are dedicated to
-                        providing the highest quality treatments tailored to your unique needs.</p>
-                </div>
-            </div>
-
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu" id="mobile-menu">
+        <div class="mobile-menu-close">&times;</div>
+        <ul class="mobile-nav-links">
+            <li><a href="#home">Ana Sayfa</a></li>
+            <li><a href="#about">Hakkımızda</a></li>
+            <li><a href="#services">Hizmetlerimiz</a></li>
+            <li><a href="#testimonials">Yorumlar</a></li>
+        </ul>
+        <div class="mobile-actions">
+            <a href="tel:+14695673810" class="btn btn-primary btn-full">Hemen Ara</a>
         </div>
+    </div>
 
-    </section>
-
-    <!-- home section ends -->
-
-    <!-- about section starts  -->
-
-    <section class="about" id="about">
-
-        <div class="container">
-
-            <div class="row align-items-center">
-
-                <div class="col-md-6 image">
-                    <img src="images/about-img.jpg" class="w-100 mb-5 mb-md-0" alt="">
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-bg" style="background-image: url('assets/hero-bg.png');"></div>
+        <div class="hero-overlay"></div>
+        <div class="container hero-content">
+            <div class="hero-text animate-up">
+                <div class="badge">Dallas, TX</div>
+                <h1>Sağlıklı ve Güzel Gülüşler İçin <br><span class="highlight">Güvenilir Adresiniz</span></h1>
+                <p class="hero-desc">Modern altyapımız, uzman kadromuz ve konfor odaklı yaklaşımımızla, son dakika hayat kurtarıcısı çözümler sunuyoruz.</p>
+                
+                <div class="hero-buttons">
+                    <a href="tel:+14695673810" class="btn btn-primary btn-large">Hemen Randevu Al</a>
+                    <a href="#services" class="btn btn-outline btn-large">Hizmetleri İncele</a>
                 </div>
 
-                <div class="col-md-6 content">
-                    <h2>About us</h2>
-                    <h3>True Healthcare For Your Family</h3>
-                    <p> At Overton Family Dental, our priority is to deliver comprehensive and compassionate dental care
-                        to patients of all ages. From regular checkups to advanced cosmetic procedures, our skilled team
-                        uses modern technology and techniques to ensure your smile is beautiful and healthy for a
-                        lifetime.</p>
-                </div>
-
-            </div>
-
-        </div>
-
-    </section>
-
-    <!-- about section ends -->
-
-    <!-- services section starts  -->
-
-    <section class="services" id="services">
-
-        <h1 class="heading">our services</h1>
-
-        <div class="box-container container">
-
-            <div class="box">
-                <img src="images/icon-1.svg" alt="">
-                <h3>Alignment specialist</h3>
-                <p>Expert realignment techniques and clear aligners to correct bite issues and perfect your smile.</p>
-            </div>
-
-            <div class="box">
-                <img src="images/icon-2.svg" alt="">
-                <h3>Cosmetic dentistry</h3>
-                <p>Transform your smile with professional whitening, veneers, and aesthetic treatments.</p>
-            </div>
-
-            <div class="box">
-                <img src="images/icon-3.svg" alt="">
-                <h3>Oral hygiene experts</h3>
-                <p>Comprehensive teeth cleaning and preventative care to maintain optimal oral health.</p>
-            </div>
-
-            <div class="box">
-                <img src="images/icon-4.svg" alt="">
-                <h3>Root canal specialist</h3>
-                <p>Painless and efficient root canal therapies to save infected or damaged teeth.</p>
-            </div>
-
-            <div class="box">
-                <img src="images/icon-5.svg" alt="">
-                <h3>Live dental advisory</h3>
-                <p>Online consultations and expert advice on dental routines from our experienced specialists.</p>
-            </div>
-
-            <div class="box">
-                <img src="images/icon-6.svg" alt="">
-                <h3>Cavity inspection</h3>
-                <p>Detailed cavity screenings using advanced imaging technology to catch decay early.</p>
-            </div>
-
-        </div>
-
-    </section>
-
-    <!-- services section ends -->
-
-    <!-- process section starts  -->
-
-    <section class="process" id="process">
-
-        <h1 class="heading">work process</h1>
-
-        <div class="box-container container">
-
-            <div class="box">
-                <img src="images/process-1.png" alt="">
-                <h3>Cosmetic Dentistry</h3>
-                <p>Enhancing the visual aesthetics of your teeth with precision-crafted cosmetic solutions.</p>
-            </div>
-
-            <div class="box">
-                <img src="images/process-2.png" alt="">
-                <h3>Pediatric Dentistry</h3>
-                <p>Gentle and friendly dental care to keep your children's smiles healthy and bright.</p>
-            </div>
-
-            <div class="box">
-                <img src="images/process-3.png" alt="">
-                <h3>Dental Implants</h3>
-                <p>Permanent and natural-looking tooth replacements to restore function and confidence.</p>
-            </div>
-
-        </div>
-
-    </section>
-    <br>
-    <!-- process section ends -->
-
-    <!-- reviews section starts  -->
-    <section class="reviews" id="reviews">
-        <div class="container">
-            <div class="row blog">
-                <h1 class="center mx-auto text-center py-4">Our reviews</h1>
-
-                <div class="col-md-12">
-                    <div id="blogCarousel" class="carousel slide" data-ride="carousel">
-
-                        <ol class="invisible carousel-indicators">
-                            <li data-target="#blogCarousel" data-slide-to="0" class="active"></li>
-                            <li data-target="#blogCarousel" data-slide-to="1"></li>
-                        </ol>
-
-                        <!-- Carousel items -->
-                        <div class="carousel-inner">
-
-                            <div class="carousel-item active">
-                                <div class="row">
-                                    <div class="col-lg-3 col-md-6 col-sm-6">
-                                        <div class="our-team" style="padding-bottom: 20px;">
-                                            <div class="text-warning mb-2" style="font-size: 1.5rem;">
-                                                &#9733;&#9733;&#9733;&#9733;&#9733;</div>
-                                            <div class="team-content">
-                                                <h3 class="title">Danville Belle</h3>
-                                                <p class="post"
-                                                    style="text-transform: none; text-align: justify; font-size: 1.2rem; margin-top: 10px; opacity: 0.8;">
-                                                    "I cannot say enough good things about Dr. Bryan and his staff! I
-                                                    have SEVERE dental anxiety and am always worried about visiting a
-                                                    new dental office. Dr. Bryan and Aurora immediately put me at ease -
-                                                    they are warm, friendly, personable..."</p>
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    <div class="col-lg-3 col-md-6 col-sm-6">
-                                        <div class="our-team" style="padding-bottom: 20px;">
-                                            <div class="text-warning mb-2" style="font-size: 1.5rem;">
-                                                &#9733;&#9733;&#9733;&#9733;&#9733;</div>
-                                            <div class="team-content">
-                                                <h3 class="title">Yvonne Croteau</h3>
-                                                <p class="post"
-                                                    style="text-transform: none; text-align: justify; font-size: 1.2rem; margin-top: 10px; opacity: 0.8;">
-                                                    "Dr. Bryan is super nice, he was very patient with me and my
-                                                    anxiety, and didn't start treatment until I was ready. Overall I'm
-                                                    very pleased with my treatment, the office is very clean. Ms. Margie
-                                                    is very nice and helpful. I highly recommend Dr. Bryan at overton
-                                                    family dental."</p>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="col-lg-3 col-md-6 col-sm-6">
-                                        <div class="our-team" style="padding-bottom: 20px;">
-                                            <div class="text-warning mb-2" style="font-size: 1.5rem;">
-                                                &#9733;&#9733;&#9733;&#9733;&#9733;</div>
-                                            <div class="team-content">
-                                                <h3 class="title">Edward Nolan</h3>
-                                                <p class="post"
-                                                    style="text-transform: none; text-align: justify; font-size: 1.2rem; margin-top: 10px; opacity: 0.8;">
-                                                    "I drove 45 minutes to see Dr. Bryan and it was well worth the
-                                                    drive. The staff there was great, and they made me feel comfortable!
-                                                    Thanks for extracting my wisdom tooth, I finally have some relief,
-                                                    praise God!"</p>
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    <div class="col-lg-3 col-md-6 col-sm-6">
-                                        <div class="our-team" style="padding-bottom: 20px;">
-                                            <div class="text-warning mb-2" style="font-size: 1.5rem;">
-                                                &#9733;&#9733;&#9733;&#9733;&#9733;</div>
-                                            <div class="team-content">
-                                                <h3 class="title">Janell Himes</h3>
-                                                <p class="post"
-                                                    style="text-transform: none; text-align: justify; font-size: 1.2rem; margin-top: 10px; opacity: 0.8;">
-                                                    "This dentist is amazing and very caring. I don’t like going to the
-                                                    dentist cause it always hurts. He made sure I did not hurt and took
-                                                    care of the issue right away so I was no longer in pain..."</p>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <!--.row-->
-                            </div>
-                            <!--.item-->
-
-                        </div>
-                        <!--.carousel-inner-->
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">4.7</div>
+                        <div class="stat-text">Google Müşteri Puanı</div>
                     </div>
-                    <!--.Carousel-->
-
+                    <div class="stat-item">
+                        <div class="stat-number">10+</div>
+                        <div class="stat-text">Yıllık Tecrübe</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">Acil</div>
+                        <div class="stat-text">Müdahale İmkanı</div>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
-    <br>
-    <!-- reviews section ends -->
 
-    <!-- map section starts  -->
-
-    <section class="map" id="map" style="padding-top: 2rem;">
-        <h1 class="heading"> Find Us </h1>
-        <div class="container-fluid px-0">
-            <iframe
-                src="https://maps.google.com/maps?q=Overton%20Family%20Dental,%20102%20W%20Henderson%20St,%20Overton,%20TX%2075684&t=&z=15&ie=UTF8&iwloc=&output=embed"
-                width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy"
-                referrerpolicy="no-referrer-when-downgrade"></iframe>
+    <!-- About Section -->
+    <section id="about" class="about section">
+        <div class="container about-grid">
+            <div class="about-image-wrapper reveal-left">
+                <img src="assets/clinic-interior.png" alt="United Dental Group Clinic Interior" class="about-image">
+                <div class="experience-badge">
+                    <div class="badge-content">
+                        <span class="years">Premium</span>
+                        <span class="label">Hizmet</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="about-content reveal-right">
+                <div class="section-badge">Neden Biz?</div>
+                <h2 class="section-title">Konforlu, Profesyonel ve Yardımcı Bir Deneyim</h2>
+                <p class="section-desc">United Dental Group olarak, Dallas merkezinde (Harry Hines Blvd) hem genel diş hekimliği hem de uzmanlık gerektiren alanlarda hizmet veriyoruz. Amacımız sadece dişlerinizi tedavi etmek değil, tedavi sürecinizi mükemmel bir deneyime dönüştürmektir.</p>
+                
+                <ul class="feature-list">
+                    <li>
+                        <div class="feature-icon">♿</div>
+                        <div>
+                            <h3>Tam Erişilebilirlik</h3>
+                            <p>Tekerlekli sandalye erişimine uygun giriş, geniş otopark imkanı ve donanımlı tuvaletler.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="feature-icon">💳</div>
+                        <div>
+                            <h3>Ödeme Kolaylığı</h3>
+                            <p>Kredi kartı, banka kartı ve NFC (temassız) ödeme avantajlarıyla işlem hızı.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="feature-icon">⚕️</div>
+                        <div>
+                            <h3>Acil Müdahale</h3>
+                            <p>Hastalarımızın deyimiyle "son dakika hayat kurtarıcısı" olarak acil durumlarda yanınızdayız.</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
         </div>
     </section>
 
-    <!-- map section ends -->
-
-    <!-- footer section starts  -->
-
-    <section class="footer">
-
-        <div class="box-container container">
-
-            <div class="box">
-                <i class="fas fa-phone"></i>
-                <h3>phone number</h3>
-                <p>+1 903-522-4691</p>
+    <!-- Services Section -->
+    <section id="services" class="services section bg-light">
+        <div class="container">
+            <div class="section-header text-center reveal-up">
+                <div class="section-badge">Uzmanlık Alanlarımız</div>
+                <h2 class="section-title">Tam Kapsamlı Diş Bakımı</h2>
+                <p class="section-desc">Gülüşünüzü korumak ve iyileştirmek için en son teknolojiyi kullanıyor, her yaş grubuna özel tedaviler uyguluyoruz.</p>
             </div>
 
-            <div class="box">
-                <i class="fas fa-map-marker-alt"></i>
-                <h3>our address</h3>
-                <p>102 W Henderson St, Overton,</p>
-                <p>TX 75684, USA</p>
+            <div class="services-grid">
+                <!-- Service 1 -->
+                <div class="service-card reveal-up" style="transition-delay: 100ms;">
+                    <div class="service-icon-wrapper blue-gradient">
+                        <div class="service-icon">🦷</div>
+                    </div>
+                    <h3>Koruyucu Bakım ve Genel Diş Hekimliği</h3>
+                    <p>Düzenli kontrollerle sorunları büyümeden önleyin.</p>
+                    <ul class="service-features">
+                        <li>Kapsamlı Diş Muayenesi</li>
+                        <li>Profesyonel Temizlik (Detertraj)</li>
+                        <li>Dijital Panoramik Röntgen</li>
+                    </ul>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="service-card reveal-up" style="transition-delay: 200ms;">
+                    <div class="service-icon-wrapper teal-gradient">
+                        <div class="service-icon">✨</div>
+                    </div>
+                    <h3>Restoratif ve Estetik Diş Hekimliği</h3>
+                    <p>Güçlü ve göz kamaştıran bir gülümsemeye kavuşun.</p>
+                    <ul class="service-features">
+                        <li>Estetik Dolgular ve Kanal Tedavisi</li>
+                        <li>Diş Beyazlatma (Whitening)</li>
+                        <li>Porselen Kaplamalar ve İmplant</li>
+                    </ul>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="service-card reveal-up" style="transition-delay: 300ms;">
+                    <div class="service-icon-wrapper red-gradient">
+                        <div class="service-icon">🚨</div>
+                    </div>
+                    <h3>Acil ve Cerrahi Müdahaleler</h3>
+                    <p>Zor anlarınızda güvenle arayabileceğiniz "hayat kurtaran" ekip.</p>
+                    <ul class="service-features">
+                        <li>Acil Diş Çekimi ve Müdahale</li>
+                        <li>Periodontoloji (Diş Eti Uzmanlığı)</li>
+                        <li>Genel Diş Cerrahisi</li>
+                    </ul>
+                </div>
             </div>
-
-            <div class="box">
-                <i class="fas fa-clock"></i>
-                <h3>opening hours</h3>
-                <p>Closes 16:30</p>
+            
+            <div class="services-cta text-center mt-5 reveal-up">
+                <a href="tel:+14695673810" class="btn btn-primary">Tedavi Seçenekleri İçin Bize Ulaşın</a>
             </div>
-
-            <div class="box">
-                <i class="fas fa-envelope"></i>
-                <h3>Email address</h3>
-                <p>info@overtonfamilydental.com</p>
-
-            </div>
-
         </div>
-
-
-
-
     </section>
 
-    <!-- footer section ends -->
+    <!-- Support Section -->
+    <section class="support section">
+        <div class="container support-inner reveal-up">
+            <div class="support-image" style="background-image: url('assets/smile-care.png');"></div>
+            <div class="support-content text-center">
+                <h2>Gülüşünüze Değer Veriyoruz</h2>
+                <p>Sıcak, samimi ekibimizle tedavi korkusuna son verin. Premium klinikte konforu yaşayın.</p>
+            </div>
+        </div>
+    </section>
 
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="testimonials section">
+        <div class="container">
+            <div class="section-header text-center reveal-up">
+                <div class="section-badge">Referanslarımız</div>
+                <h2 class="section-title">Hastalarımız Bizim Hakkımızda Ne Diyor?</h2>
+                <div class="google-rating-display">
+                    <span class="stars">⭐⭐⭐⭐⭐</span>
+                    <span class="rating-number">4.7 / 5.0</span>
+                    <span class="rating-text">Google Değerlendirmesi</span>
+                </div>
+            </div>
 
+            <div class="testimonials-grid">
+                <!-- Testimonial 1 -->
+                <div class="testimonial-card reveal-up" style="transition-delay: 100ms;">
+                    <div class="testimonial-rating">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonial-text">"United Dental harika ve çok yardımcı bir yer. Benim için son dakika hayat kurtarıcısı oldular. Dolgudan temizliğe ve çekime kadar her şey için teşekkürler!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar" style="background:var(--primary-color);">W</div>
+                        <div class="author-info">
+                            <h4>Whitney</h4>
+                            <span>Google Yerel Rehber</span>
+                        </div>
+                    </div>
+                </div>
 
+                <!-- Testimonial 2 -->
+                <div class="testimonial-card reveal-up" style="transition-delay: 200ms;">
+                    <div class="testimonial-rating">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonial-text">"Hizmet harikaydı, vakit ayırdılar ve personel muhteşemdi, çok memnun kaldım."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar" style="background:var(--accent-color);">T</div>
+                        <div class="author-info">
+                            <h4>Torrence</h4>
+                            <span>Google Değerlendirmesi</span>
+                        </div>
+                    </div>
+                </div>
 
+                <!-- Testimonial 3 -->
+                <div class="testimonial-card reveal-up" style="transition-delay: 300ms;">
+                    <div class="testimonial-rating">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonial-text">"Harika bir deneyimdi, profesyonellik ve ilgi çok iyiydi. Kesinlikle tekrar geleceğim."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar" style="background:var(--dark-blue);">O</div>
+                        <div class="author-info">
+                            <h4>OTM</h4>
+                            <span>Google Değerlendirmesi</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-col brand-col">
+                <h3 class="footer-logo">United <span>Dental Group</span></h3>
+                <p>Dallas'ta hasta odaklı yaklaşımı ve premium tedavi yöntemleriyle hizmet veren modern diş kliniğiniz.</p>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Hızlı Bağlantılar</h4>
+                <ul>
+                    <li><a href="#home">Ana Sayfa</a></li>
+                    <li><a href="#about">Hakkımızda</a></li>
+                    <li><a href="#services">Hizmetlerimiz</a></li>
+                    <li><a href="#testimonials">Yorumlar</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col contact-col">
+                <h4>İletişim Bilgileri</h4>
+                <ul class="contact-list">
+                    <li>
+                        <i class="icon">📍</i>
+                        <span>11834 Harry Hines Blvd # 109, Dallas, TX 75234</span>
+                    </li>
+                    <li>
+                        <i class="icon">📞</i>
+                        <a href="tel:+14695673810">+1 469-567-3810</a>
+                    </li>
+                    <li>
+                        <i class="icon">⏰</i>
+                        <span>Pazartesi - Cuma:<br>08:00–12:00, 13:00–17:00<br>(Hafta sonu kapalı)</span>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="footer-col location-col">
+                <h4>Konum</h4>
+                <div class="map-container">
+                    <a href="https://maps.google.com/?cid=5902226249399181041&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNl" target="_blank" class="map-link">
+                        <div class="map-overlay">
+                            <span>📍 Haritada Görüntüle</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom container">
+            <p>&copy; 2026 United Dental Group. Tüm Hakları Saklıdır.</p>
+        </div>
+    </footer>
 
-
-
-    <!-- j query -->
-    <!-- custom js file link  -->
-    <script src="js/script.js"></script>
-
+    <!-- JavaScript -->
+    <script src="script.js"></script>
 </body>
-
 </html>
